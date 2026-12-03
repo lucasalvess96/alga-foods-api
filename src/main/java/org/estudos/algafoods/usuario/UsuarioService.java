@@ -1,6 +1,6 @@
 package org.estudos.algafoods.usuario;
 
-import org.estudos.algafoods.excecao.ResourceNotFoundException;
+import com.lib.security_exception.ValidationException;
 import org.estudos.algafoods.restaurante.Restaurante;
 import org.estudos.algafoods.restaurante.RestauranteService;
 import org.springframework.stereotype.Service;
@@ -58,6 +58,6 @@ public class UsuarioService {
 
     private Usuario buscarUsuario(Long id) {
         return usuarioRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Usuario nao encontrado: " + id));
+                .orElseThrow(() -> new ValidationException("Usuario nao encontrado: " + id));
     }
 }
