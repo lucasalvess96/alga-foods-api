@@ -1,6 +1,6 @@
 package org.estudos.algafoods.usuario;
 
-import org.estudos.algafoods.excecao.ResourceNotFoundException;
+import com.lib.security_exception.ValidationException;
 import org.estudos.algafoods.restaurante.Restaurante;
 import org.estudos.algafoods.restaurante.RestauranteService;
 import org.junit.jupiter.api.Test;
@@ -53,16 +53,16 @@ class UsuarioServiceTest {
     void rejeitaUsuarioInexistenteSemAlterarResponsaveis() {
         var restaurante = new Restaurante();
         when(restaurantes.buscarRestaurante(1L)).thenReturn(restaurante);
-        assertThrows(ResourceNotFoundException.class, () -> service.associarResponsavel(1L, 9L));
+        assertThrows(ValidationException.class, () -> service.associarResponsavel(1L, 9L));
         assertTrue(restaurante.getResponsaveis().isEmpty());
     }
 
     @Test
     void rejeitaRestauranteInexistente() {
         when(restaurantes.buscarRestaurante(99L))
-                .thenThrow(new ResourceNotFoundException("Restaurante nao encontrado: 99"));
-        assertThrows(ResourceNotFoundException.class, () -> service.listarResponsaveis(99L));
-        assertThrows(ResourceNotFoundException.class, () -> service.associarResponsavel(99L, 2L));
-        assertThrows(ResourceNotFoundException.class, () -> service.removerResponsavel(99L, 2L));
+                .thenThrow(new ValidationException("Restaurante nao encontrado: 99"));
+        assertThrows(ValidationException.class, () -> service.listarResponsaveis(99L));
+        assertThrows(ValidationException.class, () -> service.associarResponsavel(99L, 2L));
+        assertThrows(ValidationException.class, () -> service.removerResponsavel(99L, 2L));
     }
 }
