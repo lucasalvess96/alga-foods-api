@@ -1,7 +1,7 @@
 package org.estudos.algafoods.usuario;
 
-import org.estudos.algafoods.excecao.HandleErro;
-import org.estudos.algafoods.excecao.ResourceNotFoundException;
+import com.lib.security_exception.HandleErro;
+import com.lib.security_exception.ValidationException;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
@@ -12,7 +12,8 @@ import java.util.List;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 class UsuarioControllerTest {
     private final UsuarioService service = mock(UsuarioService.class);
@@ -52,7 +53,7 @@ class UsuarioControllerTest {
 
     @Test
     void retorna404ParaRestauranteInexistente() throws Exception {
-        when(service.listarResponsaveis(99L)).thenThrow(new ResourceNotFoundException("Restaurante nao encontrado"));
+        when(service.listarResponsaveis(99L)).thenThrow(new ValidationException("Restaurante nao encontrado"));
         mvc.perform(get("/api/restaurantes/99/responsaveis")).andExpect(status().isNotFound());
     }
 }
