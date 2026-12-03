@@ -1,14 +1,14 @@
 package org.estudos.algafoods.restaurante;
 
-import org.estudos.algafoods.excecao.ResourceNotFoundException;
-import org.estudos.algafoods.usuario.UsuarioRepository;
 import org.estudos.algafoods.cozinha.CozinhaRepository;
-import org.springframework.http.HttpStatus;
-import org.springframework.web.server.ResponseStatusException;
+import com.lib.security_exception.ValidationException;
+import org.estudos.algafoods.usuario.UsuarioRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,7 +37,7 @@ public class RestauranteService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "O ID da cozinha deve ser informado");
         }
         var cozinha = cozinhaRepository.findById(dto.cozinha().id())
-                .orElseThrow(() -> new ResourceNotFoundException("Cozinha nao encontrada: " + dto.cozinha().id()));
+                .orElseThrow(() -> new ValidationException("Cozinha nao encontrada: " + dto.cozinha().id()));
         Restaurante restaurante = toRestauranteEntity(dto);
         restaurante.setCozinha(cozinha);
         if (dto.responsaveis() != null) {
@@ -47,7 +47,7 @@ public class RestauranteService {
                             throw new IllegalArgumentException("O ID do responsavel deve ser informado");
                         }
                         return usuarioRepository.findById(responsavel.id())
-                                .orElseThrow(() -> new ResourceNotFoundException(
+                                .orElseThrow(() -> new ValidationException(
                                         "Usuario nao encontrado: " + responsavel.id()));
                     })
                     .distinct()
@@ -70,13 +70,14 @@ public class RestauranteService {
 
     public Restaurante buscarRestaurante(Long id) {
         return restauranteRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Restaurante nao encontrado: " + id));
+                .orElseThrow(() -> new ValidationException("Restaurante nao encontrado"));
     }
 
+    //ValidacaoException
     public RestauranteDto detail(Long cozinhaId) {
         return restauranteRepository.findById(cozinhaId)
                 .map(RestauranteConverter::toRestauranteDto)
-                .orElseThrow(() -> new ResourceNotFoundException("Informações não encontradas para: " + cozinhaId));
+                .orElseThrow(() -> new ValidationException("Restaurante nao encontrado"));
     }
 
     public List<RestauranteDto> search(String nome) {
