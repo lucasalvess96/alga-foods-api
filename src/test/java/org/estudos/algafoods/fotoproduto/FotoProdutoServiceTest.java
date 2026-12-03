@@ -1,27 +1,38 @@
 package org.estudos.algafoods.fotoproduto;
 
-import org.estudos.algafoods.excecao.ResourceNotFoundException;
+import com.lib.security_exception.ValidationException;
 import org.estudos.algafoods.minio.MinioStorageService;
 import org.estudos.algafoods.produto.ProdutoRepository;
 import org.estudos.algafoods.suporte.DadosTeste;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.*;
+import org.mockito.ArgumentCaptor;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.web.server.ResponseStatusException;
+
 import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class FotoProdutoServiceTest {
-    @Mock ProdutoRepository produtos;
-    @Mock FotoProdutoRepository fotos;
-    @Mock MinioStorageService storage;
-    @InjectMocks FotoProdutoService service;
+    @Mock
+    ProdutoRepository produtos;
+    @Mock
+    FotoProdutoRepository fotos;
+    @Mock
+    MinioStorageService storage;
+    @InjectMocks
+    FotoProdutoService service;
     FotoProduto foto;
     MockMultipartFile arquivo;
 
@@ -99,7 +110,7 @@ class FotoProdutoServiceTest {
     void semFoto() {
         when(produtos.findByIdAndRestauranteId(2L, 1L)).thenReturn(Optional.of(foto.getProduto()));
 
-        assertThrows(ResourceNotFoundException.class, () -> service.atualizar(1L, 2L, arquivo, null));
+        assertThrows(ValidationException.class, () -> service.atualizar(1L, 2L, arquivo, null));
 
         verifyNoInteractions(storage);
     }
@@ -109,7 +120,7 @@ class FotoProdutoServiceTest {
     void outroRestaurante() {
         when(produtos.findByIdAndRestauranteId(2L, 1L)).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFoundException.class, () -> service.adicionar(1L, 2L, arquivo, null));
+        assertThrows(ValidationException.class, () -> service.adicionar(1L, 2L, arquivo, null));
 
         verifyNoInteractions(fotos, storage);
     }
@@ -137,7 +148,7 @@ class FotoProdutoServiceTest {
     void falhaExclusao() {
         prepararAtualizacao();
         when(fotos.saveAndFlush(any())).thenAnswer(invocation -> invocation.getArgument(0));
-        doThrow(new ResourceNotFoundException("MinIO indisponivel")).when(storage).excluir("produtos/antiga");
+        doThrow(new ValidationException("MinIO indisponivel")).when(storage).excluir("produtos/antiga");
 
         service.atualizar(1L, 2L, arquivo, null);
         assertDoesNotThrow(() -> concluir(TransactionSynchronization.STATUS_COMMITTED));
@@ -150,9 +161,9 @@ class FotoProdutoServiceTest {
     @DisplayName("Deve manter metadados antigos se o upload falhar")
     void falhaUpload() {
         prepararAtualizacao();
-        when(storage.enviar(arquivo)).thenThrow(new ResourceNotFoundException("Falha de upload"));
+        when(storage.enviar(arquivo)).thenThrow(new ValidationException("Falha de upload"));
 
-        assertThrows(ResourceNotFoundException.class, () -> service.atualizar(1L, 2L, arquivo, null));
+        assertThrows(ValidationException.class, () -> service.atualizar(1L, 2L, arquivo, null));
 
         assertEquals("produtos/antiga", foto.getChaveObjeto());
         verify(fotos, never()).saveAndFlush(any());
