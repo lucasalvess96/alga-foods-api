@@ -1,9 +1,9 @@
 package org.estudos.algafoods.storage;
 
 import io.minio.*;
+import com.lib.security_exception.ValidationException;
 import org.estudos.algafoods.minio.MinioProperties;
 import org.estudos.algafoods.minio.MinioStorageService;
-import org.estudos.algafoods.excecao.ResourceNotFoundException;
 import org.estudos.algafoods.suporte.DadosTeste;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -89,10 +89,10 @@ class MinioStorageServiceTest {
         var vazio = new MockMultipartFile("arquivo", new byte[0]);
         var texto = new MockMultipartFile("arquivo", "a.txt", "text/plain", new byte[]{1});
 
-        assertThrows(ResourceNotFoundException.class, () -> service.enviar(vazio));
-        assertThrows(ResourceNotFoundException.class, () -> service.enviar(texto));
-        assertThrows(ResourceNotFoundException.class, () -> service.recuperar(" "));
-        assertThrows(ResourceNotFoundException.class, () -> service.excluir(null));
+        assertThrows(ValidationException.class, () -> service.enviar(vazio));
+        assertThrows(ValidationException.class, () -> service.enviar(texto));
+        assertThrows(ValidationException.class, () -> service.recuperar(" "));
+        assertThrows(ValidationException.class, () -> service.excluir(null));
 
         verifyNoInteractions(client);
     }
@@ -106,9 +106,9 @@ class MinioStorageServiceTest {
         when(client.getObject(any(GetObjectArgs.class))).thenThrow(causa);
         doThrow(causa).when(client).removeObject(any(RemoveObjectArgs.class));
 
-        var envio = assertThrows(ResourceNotFoundException.class, () -> service.enviar(imagem));
-        var leitura = assertThrows(ResourceNotFoundException.class, () -> service.recuperar("produtos/chave"));
-        var exclusao = assertThrows(ResourceNotFoundException.class, () -> service.excluir("produtos/chave"));
+        var envio = assertThrows(ValidationException.class, () -> service.enviar(imagem));
+        var leitura = assertThrows(ValidationException.class, () -> service.recuperar("produtos/chave"));
+        var exclusao = assertThrows(ValidationException.class, () -> service.excluir("produtos/chave"));
 
         assertEquals(causa, envio.getCause());
         assertEquals(causa, leitura.getCause());
