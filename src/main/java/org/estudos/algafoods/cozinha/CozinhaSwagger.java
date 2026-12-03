@@ -8,7 +8,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import org.estudos.algafoods.excecao.ResourceNotFoundException;
+import com.lib.security_exception.ValidationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
@@ -23,7 +23,7 @@ public interface CozinhaSwagger {
                     @ApiResponse(responseCode = "201", description = "Cozinha criada com sucesso"),
                     @ApiResponse(responseCode = "400", description = "Requisição inválida", content = @Content(
                             mediaType = "application/json",
-                            schema = @Schema(implementation = ResourceNotFoundException.class),
+                            schema = @Schema(implementation = ValidationException.class),
                             examples = @ExampleObject(
                                     value = """
                                             {
@@ -42,7 +42,7 @@ public interface CozinhaSwagger {
                             "processar requisicao",
                             content = @Content(
                                     mediaType = "application/json",
-                                    schema = @Schema(implementation = ResourceNotFoundException.class),
+                                    schema = @Schema(implementation = ValidationException.class),
                                     examples = @ExampleObject(
                                             value = """
                                                         {
@@ -76,7 +76,7 @@ public interface CozinhaSwagger {
                     @ApiResponse(responseCode = "204", description = "Não há informações na base dados",
                             content = @Content(
                                     mediaType = "application/json",
-                                    schema = @Schema(implementation = ResourceNotFoundException.class),
+                                    schema = @Schema(implementation = ValidationException.class),
                                     examples = @ExampleObject(
                                             value = "[]"
                                     )
@@ -127,7 +127,7 @@ public interface CozinhaSwagger {
                     @ApiResponse(responseCode = "200", description = "Detalhes da cozinha encontrada"),
                     @ApiResponse(responseCode = "400", description = "Requisição inválida", content = @Content(
                             mediaType = "application/json",
-                            schema = @Schema(implementation = ResourceNotFoundException.class),
+                            schema = @Schema(implementation = ValidationException.class),
                             examples = @ExampleObject(
                                     value = """
                                               {
@@ -145,7 +145,7 @@ public interface CozinhaSwagger {
                             "processar requisicao",
                             content = @Content(
                                     mediaType = "application/json",
-                                    schema = @Schema(implementation = ResourceNotFoundException.class),
+                                    schema = @Schema(implementation = ValidationException.class),
                                     examples = @ExampleObject(
                                             value = "{\"timestamp\":\"2024-01-15T20:08:06\",\"status\":500," +
                                                     "\"message\":\"Erro ao enviar informações\"}"
@@ -170,7 +170,7 @@ public interface CozinhaSwagger {
                     @ApiResponse(responseCode = "200", description = "Dados alterados com sucesso"),
                     @ApiResponse(responseCode = "400", description = "Requisição inválida", content = @Content(
                             mediaType = "application/json",
-                            schema = @Schema(implementation = ResourceNotFoundException.class),
+                            schema = @Schema(implementation = ValidationException.class),
                             examples = @ExampleObject(
                                     value = "{\"timestamp\":\"2024-01-15T20:08:06\",\"status\":400," +
                                             "\"error\":\"Erro na informação do campo\",\"message\": \"O campo NOME " +
@@ -182,7 +182,7 @@ public interface CozinhaSwagger {
                             "processar requisicao",
                             content = @Content(
                                     mediaType = "application/json",
-                                    schema = @Schema(implementation = ResourceNotFoundException.class),
+                                    schema = @Schema(implementation = ValidationException.class),
                                     examples = @ExampleObject(
                                             value = "{\"timestamp\":\"2024-01-15T20:08:06\",\"status\":500," +
                                                     "\"message\":\"Erro ao enviar informações\"}"
@@ -221,7 +221,7 @@ public interface CozinhaSwagger {
                     @ApiResponse(responseCode = "204", description = "Não há informações na base dados",
                             content = @Content(
                                     mediaType = "application/json",
-                                    schema = @Schema(implementation = ResourceNotFoundException.class),
+                                    schema = @Schema(implementation = ValidationException.class),
                                     examples = @ExampleObject(
                                             value = "[]"
                                     )
@@ -244,7 +244,7 @@ public interface CozinhaSwagger {
                     @ApiResponse(responseCode = "204", description = "Cozinha excluída com sucesso"),
                     @ApiResponse(responseCode = "400", description = "Requisição inválida", content = @Content(
                             mediaType = "application/json",
-                            schema = @Schema(implementation = ResourceNotFoundException.class),
+                            schema = @Schema(implementation = ValidationException.class),
                             examples = @ExampleObject(
                                     value = "{\"timestamp\":\"2024-01-15T20:08:06\",\"status\":400," +
                                             "\"error\":\"Erro na informação do campo\",\"message\": \"O campo NOME " +
@@ -256,7 +256,7 @@ public interface CozinhaSwagger {
                             "processar requisicao",
                             content = @Content(
                                     mediaType = "application/json",
-                                    schema = @Schema(implementation = ResourceNotFoundException.class),
+                                    schema = @Schema(implementation = ValidationException.class),
                                     examples = @ExampleObject(
                                             value = "{\"timestamp\":\"2024-01-15T20:08:06\",\"status\":500," +
                                                     "\"message\":\"Erro ao enviar informações\"}"
