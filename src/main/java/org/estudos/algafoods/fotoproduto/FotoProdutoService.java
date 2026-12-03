@@ -1,6 +1,6 @@
 package org.estudos.algafoods.fotoproduto;
 
-import org.estudos.algafoods.excecao.ResourceNotFoundException;
+import com.lib.security_exception.ValidationException;
 import org.estudos.algafoods.minio.MinioStorageService;
 import org.estudos.algafoods.produto.ProdutoRepository;
 import org.slf4j.Logger;
@@ -38,17 +38,17 @@ public class FotoProdutoService {
 
     private FotoProdutoDto salvar(Long restauranteId, Long produtoId, MultipartFile arquivo, String descricao, boolean atualizar) {
         var produto = produtos.findByIdAndRestauranteId(produtoId, restauranteId)
-                .orElseThrow(() -> new ResourceNotFoundException("Produto nao encontrado no restaurante"));
+                .orElseThrow(() -> new ValidationException("Produto nao encontrado no restaurante"));
 
         var existente = fotos.findByProdutoId(produtoId);
 
         if (arquivo == null || arquivo.isEmpty()) {
-            throw new ResourceNotFoundException("O arquivo deve conter dados");
+            throw new ValidationException("O arquivo deve conter dados");
         }
 
         String nome = arquivo.getOriginalFilename();
         if (nome == null || nome.isBlank() || nome.length() > 255) {
-            throw new ResourceNotFoundException("Informe um nome de arquivo de ate 255 caracteres");
+            throw new ValidationException("Informe um nome de arquivo de ate 255 caracteres");
         }
 
         var foto = existente.orElseGet(FotoProduto::new);
