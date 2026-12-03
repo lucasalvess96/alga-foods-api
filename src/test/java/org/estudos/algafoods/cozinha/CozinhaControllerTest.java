@@ -1,7 +1,7 @@
 package org.estudos.algafoods.cozinha;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.estudos.algafoods.excecao.ResourceNotFoundException;
+import com.lib.security_exception.ValidationException;
 import org.estudos.algafoods.suporte.DadosTeste;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -22,6 +22,7 @@ import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+@org.springframework.boot.autoconfigure.ImportAutoConfiguration(com.lib.security_exception.ExceptionAutoConfiguration.class)
 @WebMvcTest(CozinhaController.class)
 class CozinhaControllerTest {
 
@@ -127,7 +128,7 @@ class CozinhaControllerTest {
     @Test
     @DisplayName("Deve retornar 404 ao consultar cozinha inexistente")
     void detailInexistente() throws Exception {
-        when(cozinhaService.detail(99L)).thenThrow(new ResourceNotFoundException("Cozinha nao encontrada"));
+        when(cozinhaService.detail(99L)).thenThrow(new ValidationException("Cozinha nao encontrada"));
 
         var resultado = mockMvc.perform(get("/api/cozinhas/detail/{id}", 99L));
 
@@ -172,7 +173,7 @@ class CozinhaControllerTest {
     @Test
     @DisplayName("Deve retornar 404 ao atualizar cozinha inexistente")
     void updateInexistente() throws Exception {
-        when(cozinhaService.update(99L, cozinhaDto)).thenThrow(new ResourceNotFoundException("Cozinha nao encontrada"));
+        when(cozinhaService.update(99L, cozinhaDto)).thenThrow(new ValidationException("Cozinha nao encontrada"));
 
         var resultado = mockMvc.perform(put("/api/cozinhas/update/{id}", 99L)
                 .contentType(MediaType.APPLICATION_JSON)
@@ -221,7 +222,7 @@ class CozinhaControllerTest {
     @Test
     @DisplayName("Deve retornar 404 ao excluir cozinha inexistente")
     void deleteInexistente() throws Exception {
-        doThrow(new ResourceNotFoundException("Cozinha nao encontrada")).when(cozinhaService).delete(99L);
+        doThrow(new ValidationException("Cozinha nao encontrada")).when(cozinhaService).delete(99L);
         var resultado = mockMvc.perform(delete("/api/cozinhas/delete/{id}", 99L));
 
         resultado.andExpect(status().isNotFound()).andExpect(jsonPath("$.message").value("Cozinha nao encontrada"));
