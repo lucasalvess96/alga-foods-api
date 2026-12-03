@@ -1,10 +1,13 @@
 package org.estudos.algafoods.storage;
 
-import org.estudos.algafoods.excecao.ResourceNotFoundException;
+import com.lib.security_exception.ValidationException;
 import org.estudos.algafoods.minio.ImagemValidator;
 import org.estudos.algafoods.suporte.DadosTeste;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockMultipartFile;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class ImagemValidatorTest {
@@ -22,7 +25,7 @@ class ImagemValidatorTest {
 
         assertDoesNotThrow(() -> ImagemValidator.validar(imagem, limite));
 
-        assertThrows(ResourceNotFoundException.class, () -> ImagemValidator.validar(imagem, limite - 1));
+        assertThrows(ValidationException.class, () -> ImagemValidator.validar(imagem, limite - 1));
     }
 
     @Test
@@ -30,7 +33,7 @@ class ImagemValidatorTest {
     void falso() {
         var falso = new MockMultipartFile("arquivo", "foto.png", "image/png", new byte[]{1, 2, 3});
 
-        var erro = assertThrows(ResourceNotFoundException.class, () -> ImagemValidator.validar(falso, 500));
+        var erro = assertThrows(ValidationException.class, () -> ImagemValidator.validar(falso, 500));
 
         assertEquals("O conteudo do arquivo nao e uma imagem valida", erro.getMessage());
     }
@@ -40,7 +43,7 @@ class ImagemValidatorTest {
     void divergente() throws Exception {
         var falso = new MockMultipartFile("arquivo", "foto.jpg", "image/jpeg", imagem.getBytes());
 
-        var erro = assertThrows(ResourceNotFoundException.class, () -> ImagemValidator.validar(falso, 500));
+        var erro = assertThrows(ValidationException.class, () -> ImagemValidator.validar(falso, 500));
 
         assertEquals("O formato da imagem difere do Content-Type informado", erro.getMessage());
     }
@@ -50,8 +53,8 @@ class ImagemValidatorTest {
     void formato() {
         var svg = new MockMultipartFile("arquivo", "foto.svg", "image/svg+xml", "<svg/>".getBytes());
 
-        assertThrows(ResourceNotFoundException.class, () -> ImagemValidator.validar(svg, 500));
+        assertThrows(ValidationException.class, () -> ImagemValidator.validar(svg, 500));
 
-        assertThrows(ResourceNotFoundException.class, () -> ImagemValidator.validar(null, 500));
+        assertThrows(ValidationException.class, () -> ImagemValidator.validar(null, 500));
     }
 }
