@@ -3,7 +3,7 @@ package org.estudos.algafoods.restaurante;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.estudos.algafoods.cozinha.CozinhaDto;
 import org.estudos.algafoods.endereco.EnderecoDto;
-import org.estudos.algafoods.excecao.ResourceNotFoundException;
+import com.lib.security_exception.ValidationException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -27,6 +27,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+@org.springframework.boot.autoconfigure.ImportAutoConfiguration(com.lib.security_exception.ExceptionAutoConfiguration.class)
 @WebMvcTest(RestauranteController.class)
 @AutoConfigureMockMvc(addFilters = false)
 class RestauranteControllerTest {
@@ -127,7 +128,7 @@ class RestauranteControllerTest {
     @Test
     @DisplayName("Deve retornar 404 para restaurante inexistente")
     void detailInexistente() throws Exception {
-        when(restauranteService.detail(99L)).thenThrow(new ResourceNotFoundException("Restaurante nao encontrado: 99"));
+        when(restauranteService.detail(99L)).thenThrow(new ValidationException("Restaurante nao encontrado: 99"));
 
         mockMvc.perform(get("/api/restaurantes/detail/{id}", 99L))
                 .andExpect(status().isNotFound())
