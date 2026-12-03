@@ -1,6 +1,6 @@
 package org.estudos.algafoods.cozinha;
 
-import org.estudos.algafoods.excecao.ResourceNotFoundException;
+import com.lib.security_exception.ValidationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -38,13 +38,13 @@ public class CozinhaService {
     public CozinhaDto detail(Long cozinhaId) {
         return cozinhaRepository.findById(cozinhaId)
                 .map(CozinhaConverter::toCozinhaDto)
-                .orElseThrow(() -> new ResourceNotFoundException("Informações não encontradas para: " + cozinhaId));
+                .orElseThrow(() -> new ValidationException("Cozinha nao encontrada"));
     }
 
     public CozinhaDto update(Long cozinhaId, CozinhaDto cozinhaDto) {
         if (!cozinhaRepository.existsById(cozinhaId)) {
             cozinhaRepository.findById(cozinhaId)
-                    .orElseThrow(() -> new ResourceNotFoundException("Informações não encontradas para: " + cozinhaId));
+                    .orElseThrow(() -> new ValidationException("Informações não encontradas para: " + cozinhaId));
         }
 
         Cozinha cozinhaAtualizada = toCozinhaEntity(cozinhaDto);
@@ -59,7 +59,7 @@ public class CozinhaService {
     }
 
     public void delete(Long id) {
-        cozinhaRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Recurso não encontrado"));
+        cozinhaRepository.findById(id).orElseThrow(() -> new ValidationException("Recurso não encontrado"));
         cozinhaRepository.deleteById(id);
     }
 }
