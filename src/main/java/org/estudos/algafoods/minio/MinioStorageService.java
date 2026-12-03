@@ -4,7 +4,7 @@ import io.minio.GetObjectArgs;
 import io.minio.MinioClient;
 import io.minio.PutObjectArgs;
 import io.minio.RemoveObjectArgs;
-import org.estudos.algafoods.excecao.ResourceNotFoundException;
+import com.lib.security_exception.ValidationException;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -39,7 +39,7 @@ public class MinioStorageService {
             } catch (RuntimeException limpeza) {
                 exception.addSuppressed(limpeza);
             }
-            throw new ResourceNotFoundException("Nao foi possivel enviar a imagem ao MinIO", exception);
+            throw new ValidationException("Nao foi possivel enviar a imagem ao MinIO", exception);
         }
     }
 
@@ -49,7 +49,7 @@ public class MinioStorageService {
             return client.getObject(GetObjectArgs.builder()
                     .bucket(properties.bucket()).object(chave).build());
         } catch (Exception exception) {
-            throw new ResourceNotFoundException("Nao foi possivel recuperar a imagem do MinIO", exception);
+            throw new ValidationException("Nao foi possivel recuperar a imagem do MinIO", exception);
         }
     }
 
@@ -59,13 +59,13 @@ public class MinioStorageService {
             client.removeObject(RemoveObjectArgs.builder()
                     .bucket(properties.bucket()).object(chave).build());
         } catch (Exception exception) {
-            throw new ResourceNotFoundException("Nao foi possivel excluir a imagem do MinIO", exception);
+            throw new ValidationException("Nao foi possivel excluir a imagem do MinIO", exception);
         }
     }
 
     private void validarChave(String chave) {
         if (chave == null || chave.isBlank()) {
-            throw new ResourceNotFoundException("A chave do arquivo deve ser informada");
+            throw new ValidationException("A chave do arquivo deve ser informada");
         }
     }
 }
