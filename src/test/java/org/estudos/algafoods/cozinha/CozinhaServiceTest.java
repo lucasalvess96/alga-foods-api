@@ -1,6 +1,6 @@
 package org.estudos.algafoods.cozinha;
 
-import org.estudos.algafoods.excecao.ResourceNotFoundException;
+import com.lib.security_exception.ValidationException;
 import org.estudos.algafoods.suporte.DadosTeste;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -110,7 +110,7 @@ class CozinhaServiceTest {
     void detailInexistente() {
         when(cozinhaRepository.findById(99L)).thenReturn(Optional.empty());
 
-        var erro = assertThrows(ResourceNotFoundException.class, () -> service.detail(99L));
+        var erro = assertThrows(ValidationException.class, () -> service.detail(99L));
 
         assertEquals("Informações não encontradas para: 99", erro.getMessage());
         verify(cozinhaRepository).findById(99L);
@@ -139,7 +139,7 @@ class CozinhaServiceTest {
         when(cozinhaRepository.existsById(99L)).thenReturn(false);
         when(cozinhaRepository.findById(99L)).thenReturn(Optional.empty());
 
-        var erro = assertThrows(ResourceNotFoundException.class, () -> service.update(99L, dto));
+        var erro = assertThrows(ValidationException.class, () -> service.update(99L, dto));
 
         assertEquals("Informações não encontradas para: 99", erro.getMessage());
         verify(cozinhaRepository, never()).save(any());
@@ -182,7 +182,7 @@ class CozinhaServiceTest {
     void deleteInexistente() {
         when(cozinhaRepository.findById(99L)).thenReturn(Optional.empty());
 
-        var erro = assertThrows(ResourceNotFoundException.class, () -> service.delete(99L));
+        var erro = assertThrows(ValidationException.class, () -> service.delete(99L));
 
         assertEquals("Recurso não encontrado", erro.getMessage());
         verify(cozinhaRepository, never()).deleteById(anyLong());
