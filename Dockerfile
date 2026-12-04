@@ -8,6 +8,11 @@ RUN mvn -B org.apache.maven.plugins:maven-install-plugin:3.1.1:install-file \
     -Dfile=/tmp/security-lib/security-lib-0.0.1-SNAPSHOT.jar \
     -DpomFile=/tmp/security-lib/security-lib-0.0.1-SNAPSHOT.pom
 
+COPY docker/security-exception/ /tmp/security-exception/
+RUN mvn -B org.apache.maven.plugins:maven-install-plugin:3.1.1:install-file \
+    -Dfile=/tmp/security-exception/security-exception-0.0.1-SNAPSHOT.jar \
+    -DpomFile=/tmp/security-exception/security-exception-0.0.1-SNAPSHOT.pom
+
 COPY pom.xml .
 RUN mvn dependency:go-offline -B
 COPY src ./src
