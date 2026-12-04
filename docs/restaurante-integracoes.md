@@ -28,6 +28,10 @@ Os pagamentos e usuarios devem existir no banco; IDs inexistentes retornam 404.
 Endereco e produtos sao criados junto com o restaurante. Pagamentos e usuarios
 sao compartilhados e nao recebem cascade de exclusao do restaurante.
 
+A resposta do cadastro inclui o ID gerado para cada item de `produtos`, em
+`produtos[].id`. Guarde esses IDs e use o ID do respectivo produto ao enviar
+sua foto posteriormente. Nao envie o ID no cadastro: ele e gerado pelo banco.
+
 Pagamento continua sendo o nome da entidade de formas de pagamento. Endereco
 continua como entidade em sua propria tabela, relacionado por endereco_id.
 Produto e Pedido recebem restaurante_id. O vinculo do pedido e feito por
