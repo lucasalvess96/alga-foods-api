@@ -22,6 +22,7 @@ public record RestauranteDto(
         @Schema(description = "Nome do restaurante", example = "Restaurante Italiano")
         @NotBlank
         @Size(max = 255, message = "O nome do restaurante deve ter no máximo 255 caracteres")
+        @Pattern(regexp = "^[\\p{L}\\p{M}0-9 ]+$", message = "O nome do restaurante deve conter apenas letras e números")
         String nome,
 
         @Schema(description = "Taxa de frete do restaurante", example = "10.50")
