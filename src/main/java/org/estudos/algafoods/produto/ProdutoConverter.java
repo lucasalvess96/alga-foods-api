@@ -9,6 +9,7 @@ public class ProdutoConverter {
 
     public static List<ProdutoDto> toProdutoDto(List<Produto> produtos) {
         return produtos.stream().map(produto -> new ProdutoDto(
+                produto.getId(),
                 produto.getNome(),
                 produto.getDescricao(),
                 produto.getPreco(),
