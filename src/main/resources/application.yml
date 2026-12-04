@@ -2,6 +2,33 @@ spring:
   application:
     name: alga-foods-api
 
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: usr_alga_foods
+    password: ${PASSWORD_DATABASE}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+
+  jpa:
+    database-platform: org.hibernate.dialect.SQLServerDialect
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  jackson:
+    serialization:
+      fail-on-empty-beans: false
+
+  config:
+    import: "optional:file:./.env[.properties]"
+
+  servlet:
+    multipart:
+      max-file-size: ${IMAGEM_TAMANHO_MAXIMO:5242880}
+      max-request-size: ${IMAGEM_REQUISICAO_TAMANHO_MAXIMO:6291456}
+
   flyway:
     locations: classpath:db/migration
     default-schema: foods
@@ -18,28 +45,6 @@ spring:
       initialize-schema: never
       platform: sqlserver
 
-  # datasource
-  datasource:
-    url: jdbc:sqlserver://LUCAS-ALVES:1433;databaseName=AlgaFoods;encrypt=false
-    username: usr_alga_foods
-    password: algaF00ds#
-    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
-
-  # JPA
-  jpa:
-    database-platform: org.hibernate.dialect.SQLServerDialect
-    hibernate:
-      ddl-auto: validate
-    show-sql: true
-    properties:
-      hibernate:
-        format_sql: true
-
-  #serialization
-  jackson:
-    serialization:
-      fail-on-empty-beans: false
-
   #spring security
   security:
     oauth2:
@@ -55,6 +60,15 @@ spring:
               - email
       redirect-url: ${OAUTH2_REDIRECT_URL:http://localhost:4200/login}
 
+app:
+  storage:
+    imagem:
+      tamanho-maximo: ${IMAGEM_TAMANHO_MAXIMO:5242880}
+    minio:
+      endpoint: 'http://localhost:9000'
+      access-key: ${MINIO_ACCESS_KEY}
+      secret-key: ${MINIO_SECRET_KEY}
+      bucket: 'alga-foods'
 
 server:
   error:
