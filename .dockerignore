@@ -1,0 +1,11 @@
+*
+!pom.xml
+!src/
+!src/**
+!docker/
+!docker/security-lib/
+!docker/security-lib/*.jar
+!docker/security-lib/*.pom
+!docker/security-exception/
+!docker/security-exception/*.jar
+!docker/security-exception/*.pom
