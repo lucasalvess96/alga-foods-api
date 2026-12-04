@@ -9,7 +9,10 @@ import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 
 public record ProdutoDto(
-        @Schema(description = "ID do produto", example = "1")
+        @Schema(description = "ID do produto", example = "1", accessMode = Schema.AccessMode.READ_ONLY)
+        Long id,
+
+        @Schema(description = "Nome do produto", example = "Pizza")
         @NotBlank
         @Size(min = 1, max = 100, message = "O nome do produto deve ter entre 1 e 100 caracteres")
         String nome,
@@ -28,4 +31,7 @@ public record ProdutoDto(
         @NotNull
         Boolean ativo
 ) {
+    public ProdutoDto(String nome, String descricao, BigDecimal preco, Boolean ativo) {
+        this(null, nome, descricao, preco, ativo);
+    }
 }
